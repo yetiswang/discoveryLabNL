@@ -3133,6 +3133,13 @@
                         width: 100%; min-width: 0; min-height: 0;
                         display: flex; flex-direction: column; justify-content: center;
                     }
+                    #consortium .csm-types { list-style: none; margin: 0; padding: 0; }
+                    #consortium .csm-types li {
+                        font-size: clamp(1.35rem, 2.2vw, 2.1rem); font-weight: 600; color: var(--csm-ink);
+                        padding: 0.9rem 0; border-bottom: 1px solid var(--csm-rule);
+                    }
+                    #consortium .csm-types li:first-child { border-top: 1px solid var(--csm-rule); }
+                    #consortium .csm-types-note { color: var(--csm-soft); font-size: 0.95rem; font-style: italic; margin-top: 1rem; }
                     #consortium .csm-rings, #consortium .csm-map {
                         flex: 1 1 auto; min-height: 0; width: 100%; margin: 0 auto; display: block; overflow: visible;
                     }
@@ -3594,16 +3601,19 @@
                 </style>
 
                 <h2 class="reveal">Partners so far</h2>
-                <p class="csm-intro reveal">The universities and research institutes working on the LSRI 2026 proposal so far, in alphabetical order. The consortium is still forming, and partners can join until the full proposal in June 2027.</p>
+                <p class="csm-intro reveal">DiscoveryLabNL is being prepared by Dutch universities and NWO research institutes, together with partners in applied research and in national data and compute infrastructure. The consortium is still forming; partners can join until the full proposal in June 2027.</p>
 
                 <div class="csm-layout reveal">
 
-                    <!-- Rings: architecture view -->
+                    <!-- Kinds of partner organisations; names follow once the consortium is set -->
                     <div class="csm-rings-wrap">
-                        <div class="csm-rings"><svg id="consortiumRings" viewBox="-150 0 1300 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
-                        <div class="csm-key">
-                            <span><span class="mk mk-cmp"></span><strong>Partner</strong></span>
-                        </div>
+                        <ul class="csm-types">
+                            <li>Universities</li>
+                            <li>NWO research institutes</li>
+                            <li>Applied research</li>
+                            <li>National data and compute infrastructure</li>
+                        </ul>
+                        <p class="csm-types-note">Partner organisations are listed here once the consortium is set.</p>
                     </div>
 
                     <!-- NL map: geography companion -->
@@ -3831,24 +3841,27 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
 </g>
                             <!-- City markers: linear lat/lon projection onto the outline bbox
                                  (x 74-951, y 0-1024 = lon 3.358-7.227E, lat 53.555-50.750N) -->
-                            <!-- Eindhoven (TU/e, DIFFER) (51.44N, 5.47E) -->
+                            <!-- Eindhoven (51.44N, 5.47E) -->
                             <circle cx="553" cy="771" r="13" class="city-dot-cmp"/>
                             <text x="570" y="781" text-anchor="start" class="city-label">Eindhoven</text>
 
-                            <!-- Delft (TU Delft) (52.01N, 4.36E) -->
+                            <!-- Delft (52.01N, 4.36E) -->
                             <circle cx="300" cy="563" r="11" class="city-dot-cmp"/>
                             <text x="285" y="553" text-anchor="end" class="city-label">Delft</text>
 
 
-                            <!-- Amsterdam (AMOLF, CWI) (52.37N, 4.90E) -->
+                            <!-- Utrecht (52.09N, 5.12E) -->
+                            <circle cx="473" cy="535" r="11" class="city-dot-cmp"/>
+                            <text x="489" y="545" text-anchor="start" class="city-label">Utrecht</text>
+                            <!-- Amsterdam (52.37N, 4.90E) -->
                             <circle cx="424" cy="433" r="11" class="city-dot-cmp"/>
                             <text x="408" y="423" text-anchor="end" class="city-label">Amsterdam</text>
 
-                            <!-- Groningen (University of Groningen) (53.22N, 6.57E) -->
+                            <!-- Groningen (53.22N, 6.57E) -->
                             <circle cx="802" cy="122" r="11" class="city-dot-cmp"/>
                             <text x="786" y="112" text-anchor="end" class="city-label">Groningen</text>
 
-                            <!-- Enschede (University of Twente) (52.22N, 6.89E) -->
+                            <!-- Enschede (52.22N, 6.89E) -->
                             <circle cx="875" cy="487" r="11" class="city-dot-cmp"/>
                             <text x="859" y="477" text-anchor="end" class="city-label">Enschede</text>
 
@@ -3864,26 +3877,18 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                 (function() {
                     // html.webkit is set in the head bootstrap, before first paint.
 
-                    // The universities and research institutes working on the LSRI 2026 proposal so far, alphabetical, without roles (the consortium is still forming).
+                    // No names while the consortium is forming (12 Dec 2026); the ring SVG is not on the page, so the ring code below is skipped.
                     const consortium = {
                         core: { label: 'DiscoveryLabNL', tagline: 'PARTNERS SO FAR' },
                         tiers: [
                             { id: 'national', radius: 320, label: '' },
                         ],
-                        members: [
-                            { tier: 'national', angle: 25.7, status: 'partner', name: 'AMOLF' },
-                            { tier: 'national', angle: 77.1, status: 'partner', name: 'CWI', full: 'Centrum Wiskunde & Informatica' },
-                            { tier: 'national', angle: 128.6, status: 'partner', name: 'DIFFER', full: 'Dutch Institute for Fundamental Energy Research' },
-                            { tier: 'national', angle: 180.0, status: 'partner', name: 'Groningen', full: 'University of Groningen' },
-                            { tier: 'national', angle: -128.6, status: 'partner', name: 'TU Delft', full: 'Delft University of Technology' },
-                            { tier: 'national', angle: -77.1, status: 'partner', name: 'TU/e', full: 'Eindhoven University of Technology' },
-                            { tier: 'national', angle: -25.7, status: 'partner', name: 'Twente', full: 'University of Twente' },
-                        ],
+                        members: [],
                     };
 
                     const svgNS = 'http://www.w3.org/2000/svg';
                     const root = document.getElementById('consortiumRings');
-                    if (!root) return;
+                    if (root) {  // skipped while the ring is off the page; the map reveal further down must still run
                     const cx = 500, cy = 500;
 
                     function el(name, attrs, text) {
@@ -4046,6 +4051,8 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                         if (cur) lines.push(cur);
                         return lines;
                     }
+
+                    }  // end of ring rendering
 
                     // ===== Slide-in panel (hoisted so click handlers can reach openCsmPanel) =====
                     let _panel, _backdrop, _panelClose, _panelName, _panelEyebrow, _panelPillars, _panelBody, _panelCta, _panelCtaPrefix;
@@ -4258,7 +4265,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
             <section id="contact">
                 <img class="contact-bg" src="img/hero-contact.jpg" alt="" loading="lazy">
                 <h2 class="reveal">Contact</h2>
-                <p class="reveal" style="color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.8; max-width: 640px; margin-bottom: 2.5rem;">DiscoveryLabNL is prepared by a group of partner organisations; the partners so far are shown above. We welcome colleagues who wish to contribute, scientifically or organisationally.</p>
+                <p class="reveal" style="color: rgba(255,255,255,0.7); font-size: 1.05rem; line-height: 1.8; max-width: 640px; margin-bottom: 2.5rem;">DiscoveryLabNL is prepared by a group of partner organisations; the consortium is still forming. We welcome colleagues who wish to contribute, scientifically or organisationally.</p>
 
                 <div class="team-group reveal-group">
                     <div class="team-member">
