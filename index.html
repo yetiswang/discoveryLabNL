@@ -3164,6 +3164,8 @@
                            This sidesteps every SVG transform-origin engine quirk and keeps
                            each element growing from its own anchor (in place, no translation). */
                     }
+                    /* A name without a slide-in panel is a plain label */
+                    #consortium .ng.ng-static { cursor: default; }
                     #consortium .ng > text {
                         transition: fill 0.22s ease,
                                     font-weight 0.22s ease,
@@ -3592,7 +3594,7 @@
                 </style>
 
                 <h2 class="reveal">A national consortium</h2>
-                <p class="csm-intro reveal">A national consortium, forming now, with partners across the Netherlands and Europe, industry partners in automation, instruments and materials, and chairs open by capability.</p>
+                <p class="csm-intro reveal">The organisations preparing the LSRI 2026 proposal, in alphabetical order. The consortium is in formation; industry partners join as the proposal develops.</p>
 
                 <div class="csm-layout reveal">
 
@@ -3601,14 +3603,7 @@
                         <div class="csm-rings"><svg id="consortiumRings" viewBox="-150 0 1300 1000" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
                         <div class="csm-key">
                             <span><span class="mk mk-cmp"></span><strong>Partner</strong></span>
-                            <span><span class="mk mk-opn"></span><strong>Open invitation</strong></span>
                         </div>
-                        <div class="pillar-key">
-                            <span><span class="pmk pmk-sdl"></span><strong>SDL</strong></span>
-                            <span><span class="pmk pmk-char"></span><strong>Multimodal characterisation</strong></span>
-                            <span><span class="pmk pmk-ai"></span><strong>AI core</strong></span>
-                        </div>
-                        <p class="csm-cap">Click on any chair for what they bring. Coloured dots show pillar contributions.</p>
                     </div>
 
                     <!-- NL map: geography companion -->
@@ -3836,7 +3831,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
 </g>
                             <!-- City markers: linear lat/lon projection onto the outline bbox
                                  (x 74-951, y 0-1024 = lon 3.358-7.227E, lat 53.555-50.750N) -->
-                            <!-- Eindhoven cluster: 4 TU/e institutes + DIFFER co-located (51.44N, 5.47E) -->
+                            <!-- Eindhoven (TU/e, DIFFER) (51.44N, 5.47E) -->
                             <circle cx="553" cy="771" r="13" class="city-dot-cmp"/>
                             <text x="570" y="781" text-anchor="start" class="city-label">Eindhoven</text>
 
@@ -3844,11 +3839,11 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                             <circle cx="300" cy="563" r="11" class="city-dot-cmp"/>
                             <text x="285" y="553" text-anchor="end" class="city-label">Delft</text>
 
-                            <!-- Nijmegen (Radboud) (51.81N, 5.84E) -->
-                            <circle cx="636" cy="636" r="11" class="city-dot-cmp"/>
-                            <text x="652" y="626" text-anchor="start" class="city-label">Nijmegen</text>
+                            <!-- Utrecht (SURF) (52.09N, 5.12E) -->
+                            <circle cx="473" cy="535" r="11" class="city-dot-cmp"/>
+                            <text x="489" y="545" text-anchor="start" class="city-label">Utrecht</text>
 
-                            <!-- Amsterdam (AMOLF, UvA) (52.37N, 4.90E) -->
+                            <!-- Amsterdam (AMOLF, CWI) (52.37N, 4.90E) -->
                             <circle cx="424" cy="433" r="11" class="city-dot-cmp"/>
                             <text x="408" y="423" text-anchor="end" class="city-label">Amsterdam</text>
 
@@ -3861,7 +3856,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                             <text x="859" y="477" text-anchor="end" class="city-label">Enschede</text>
 
                         </svg></div>
-                        <p class="csm-map-cap">Named NL partners by city.</p>
+                        <p class="csm-map-cap">Partner cities in the Netherlands.</p>
                     </div>
 
                 </div>
@@ -3872,42 +3867,23 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                 (function() {
                     // html.webkit is set in the head bootstrap, before first paint.
 
+                    // The organisations preparing the LSRI 2026 proposal, alphabetical, without roles (consortium in formation).
                     const consortium = {
-                        core: { label: 'DiscoveryLabNL', tagline: 'NATIONAL CONSORTIUM' },
+                        core: { label: 'DiscoveryLabNL', tagline: 'CONSORTIUM IN FORMATION' },
                         tiers: [
-                            { id: 'campus',   radius: 190, label: '' },
                             { id: 'national', radius: 320, label: '' },
-                            { id: 'intl',     radius: 445, label: '' },
                         ],
                         members: [
-                            { tier: 'campus', angle: -90, status: 'partner', name: 'ICMS', role: 'Soft matter', pillars: ['sdl','char','ai'],
-                              bring: 'Operational SDL platforms (RobotLab), advanced multimodal characterisation, and AI methods. Consortium coordination.' },
-                            { tier: 'campus', angle:   0, status: 'partner', name: 'EIRES', role: 'Energy', pillars: ['sdl','char'],
-                              bring: 'Energy materials, electrochemistry, solar and storage workflows. SDL practice plus operando characterisation.' },
-                            { tier: 'campus', angle:  90, status: 'partner', name: 'DIFFER', role: 'Energy', pillars: ['sdl','char'],
-                              bring: 'Plasma and energy-conversion materials, autonomous workflows; co-located on the Eindhoven campus.' },
-                            { tier: 'campus', angle: 180, status: 'partner', name: 'Casimir', role: 'Quantum & info', pillars: ['char','ai'],
-                              bring: 'Quantum and informational materials; cross-institute photonics, condensed-matter measurement, and computational layers.' },
-
-                            { tier: 'national', angle: -67.5, status: 'partner', name: 'AMOLF', pillars: ['sdl','char'],
-                              bring: 'Thin-film energy materials and photovoltaics: the HELIOS AI-guided discovery facility and the national SolarLab network.' },
-                            { tier: 'national', angle: -22.5, status: 'partner', name: 'UvA', full: 'University of Amsterdam', pillars: ['sdl','ai'],
-                              bring: "Self-driving flow chemistry (RoboChem) at the Van 't Hoff Institute for Molecular Sciences, and machine-learning expertise across the university." },
-                            { tier: 'national', angle:  22.5, status: 'partner', name: 'Groningen', full: 'University of Groningen', pillars: ['char'],
-                              bring: 'Energy-storage materials with operando X-ray spectroscopy, and brain-inspired materials at CogniGron and the Zernike Institute for Advanced Materials.' },
-                            { tier: 'national', angle:  67.5, status: 'partner', name: 'Twente', full: 'University of Twente', pillars: ['sdl','char'],
-                              bring: 'Nanofabrication and thin-film deposition at the MESA+ NanoLab, including pulsed-laser deposition.' },
-                            { tier: 'national', angle: 112.5, status: 'partner', name: 'Radboud', full: 'Radboud University', pillars: ['sdl'],
-                              bring: 'Systems chemistry and data-rich automated experimentation from Big Chemistry, with soft-matter and biophysics expertise.' },
-                            { tier: 'national', angle: 157.5, status: 'open', name: 'Open · Partner', pillars: ['sdl','char','ai'],
-                              bring: 'A partner bringing capability complementary to the network: a materials domain, a method or a facility.',
-                              cta: 'This chair is reserved by capability, not by name. Talk to us.' },
-                            { tier: 'national', angle: -112.5, status: 'partner', name: 'TU Delft', pillars: ['sdl','char','ai'],
-                              bring: 'Molecular and electrochemical materials, computational catalyst design, and national characterisation facilities at the Reactor Institute.' },
-
-                            { tier: 'intl', angle:   90, status: 'open', name: 'Open · Intl partner', pillars: ['sdl','char','ai'],
-                              bring: 'Global open-science partner aligned with autonomous-discovery practice.',
-                              cta: 'Open to a conversation. Join the consortium.' },
+                            { tier: 'national', angle: 18, status: 'partner', name: 'AMOLF' },
+                            { tier: 'national', angle: 54, status: 'partner', name: 'CWI', full: 'Centrum Wiskunde & Informatica' },
+                            { tier: 'national', angle: 90, status: 'partner', name: 'DIFFER', full: 'Dutch Institute for Fundamental Energy Research' },
+                            { tier: 'national', angle: 126, status: 'partner', name: 'FAIRmat' },
+                            { tier: 'national', angle: 162, status: 'partner', name: 'Groningen', full: 'University of Groningen' },
+                            { tier: 'national', angle: -162, status: 'partner', name: 'SURF' },
+                            { tier: 'national', angle: -126, status: 'partner', name: 'TNO' },
+                            { tier: 'national', angle: -90, status: 'partner', name: 'TU Delft', full: 'Delft University of Technology' },
+                            { tier: 'national', angle: -54, status: 'partner', name: 'TU/e', full: 'Eindhoven University of Technology' },
+                            { tier: 'national', angle: -18, status: 'partner', name: 'Twente', full: 'University of Twente' },
                         ],
                     };
 
@@ -3930,7 +3906,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                     });
 
                     // Tier eyebrows on top arc (LTR sweep, readable)
-                    const tierLabels = { campus: '', national: 'National', intl: 'International' };
+                    const tierLabels = { campus: '', national: '', intl: 'International' };
                     const defs = el('defs');
                     consortium.tiers.forEach(t => {
                         const r = t.radius;
@@ -3966,7 +3942,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                         const dy = m.angle > -90 && m.angle < 90 ? 1 : -1;  // below or above
                         const dx = Math.abs(Math.cos(a)) < 0.2 ? 0 : (Math.cos(a) > 0 ? 1 : -1);
 
-                        const g = el('g', { class: 'ng', tabindex: 0, role: 'button', 'aria-label': m.name });
+                        const g = el('g', m.bring ? { class: 'ng', tabindex: 0, role: 'button', 'aria-label': m.name } : { class: 'ng ng-static', 'aria-label': m.name });
                         // Debounced activator — fires on click + pointerup so SVG taps on mobile work
                         let _lastActivate = 0;
                         const _activate = () => {
@@ -3981,7 +3957,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                         // Stagger index for entrance reveal
                         g.style.setProperty('--idx', members.indexOf(m));
                         // JS-driven hover state (SVG <g> :hover is unreliable across browsers)
-                        const setHover  = () => g.classList.add('is-hover');
+                        const setHover  = () => { if (m.bring) g.classList.add('is-hover'); };  // labels without a panel stay still
                         const clearHover = () => g.classList.remove('is-hover');
                         g.addEventListener('mouseenter', setHover);
                         g.addEventListener('mouseleave', clearHover);
@@ -4109,6 +4085,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
                     }
 
                     function openCsmPanel(m) {
+                        if (!m.bring) return;
                         if (!_panel) _initPanelRefs();
                         if (!_panel) return;
                         _lastTrigger = document.activeElement;
