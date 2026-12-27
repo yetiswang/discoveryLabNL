@@ -26,7 +26,9 @@ styles, behaviour) is in `index.html`; images in `img/`, fonts beside it, GSAP 3
   working.
 - `html { scroll-behavior: smooth }` breaks GSAP scroll tweens. It is suspended during programmatic glides; keep it
   that way when touching scroll code.
-- No third-party origins: vendor any library into `vendor/`.
+- No third-party origins: vendor any library into `vendor/`. One exception: `visits.js` sends the count of a visit
+  to GoatCounter, without cookies, and the footer says so. The file is a copy of `public/visits.js` in the sdl-map repo, where its test
+  stands: `node scripts/qa/visits.mjs --one <this folder>`.
 
 ## Conventions
 - Wording is public and funding-neutral: describe the initiative's capability, not internal negotiations.

@@ -4284,6 +4284,7 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
     <!-- Footer -->
     <footer>
         <p>October 2026 &middot; TU/e &middot; <a href="https://tue-flagship-advanced-materials.nl/" target="_blank" rel="noopener">TU/e Flagship: Advanced Materials</a></p>
+        <p id="visits-note" hidden>We count visits, clicked links and the sections that are read, without cookies, through <a href="https://www.goatcounter.com/help/privacy" style="color:inherit" target="_blank" rel="noopener">GoatCounter</a>, which does not store IP addresses. With a visit come the country, the site it came from, the browser and system, the language and the width of the screen.</p>
     </footer>
 
     <!-- Floating section nav (next/prev) -->
@@ -5332,5 +5333,8 @@ l-22 93 24 55 c14 32 29 93 35 142 13 110 13 121 0 155 -9 24 -16 27 -54 27
         }, true);
     })();
     </script>
+    <!-- Counts visits without cookies (visits.js). Without a site code in data-counter nothing is counted, and the footer says nothing about it. -->
+    <script src="visits.js" data-counter="discoverylabs" data-sections defer></script>
+    <script>if (document.querySelector('script[data-counter]').dataset.counter) document.getElementById('visits-note').hidden = false;</script>
 </body>
 </html>
